@@ -1,0 +1,390 @@
+
+
+# 1. Conversor de Moedas
+valor_reais = float(input("Digite o valor em R$: "))
+cotacao_dolar = 5.40
+cotacao_euro = 5.85
+valor_dolar = valor_reais / cotacao_dolar
+valor_euro = valor_reais / cotacao_euro
+print(f"US$ {valor_dolar:.2f}")
+print(f"EUR {valor_euro:.2f}")
+
+
+# 2. Área do Círculo
+raio = float(input("Digite o raio do círculo: "))
+area = math.pi * (raio ** 2)
+print(f"A área do círculo é {area:.2f}")
+
+
+# 3. Cálculo de Salário Líquido
+valor_hora = float(input("Quanto você ganha por hora? R$ "))
+horas_trabalhadas = float(input("Quantas horas você trabalhou no mês? "))
+salario_bruto = valor_hora * horas_trabalhadas
+desconto_ir = salario_bruto * 0.11
+desconto_inss = salario_bruto * 0.08
+salario_liquido = salario_bruto - desconto_ir - desconto_inss
+print(f"Salário bruto: R$ {salario_bruto:.2f}")
+print(f"Salário líquido: R$ {salario_liquido:.2f}")
+
+
+# 4. Verificador de Ano Bissexto
+ano = int(input("Digite um ano: "))
+if (ano % 4 == 0 and ano % 100 != 0) or (ano % 400 == 0):
+    print(f"{ano} é bissexto.")
+else:
+    print(f"{ano} não é bissexto.")
+
+
+# 5. Classificador de Triângulos
+a = float(input("Digite o lado A: "))
+b = float(input("Digite o lado B: "))
+c = float(input("Digite o lado C: "))
+if (a + b > c) and (a + c > b) and (b + c > a):
+    if a == b == c:
+        print("Triângulo Equilátero")
+    elif a == b or a == c or b == c:
+        print("Triângulo Isósceles")
+    else:
+        print("Triângulo Escaleno")
+else:
+    print("Esses valores não formam um triângulo válido.")
+
+
+# 6. Calculadora de IMC com Diagnóstico
+peso = float(input("Digite seu peso (kg): "))
+altura = float(input("Digite sua altura (m): "))
+imc = peso / (altura ** 2)
+if imc < 18.5:
+    classificacao = "Baixo peso"
+elif imc < 25:
+    classificacao = "Peso normal"
+elif imc < 30:
+    classificacao = "Sobrepeso"
+else:
+    classificacao = "Obesidade"
+print(f"Seu IMC é {imc:.2f} - {classificacao}")
+
+
+# 7. Simulador de Caixa Eletrônico (Básico)
+valor = int(input("Digite o valor que deseja sacar: "))
+notas_50 = valor // 50
+resto = valor % 50
+notas_20 = resto // 20
+resto = resto % 20
+notas_10 = resto // 10
+resto = resto % 10
+print(f"Notas de R$50: {notas_50}")
+print(f"Notas de R$20: {notas_20}")
+print(f"Notas de R$10: {notas_10}")
+
+
+# 8. Reajuste Salarial Anual
+salario_atual = float(input("Digite o salário atual: R$ "))
+if salario_atual <= 2000:
+    percentual = 0.15
+else:
+    percentual = 0.10
+novo_salario = salario_atual + (salario_atual * percentual)
+print(f"Percentual aplicado: {percentual * 100:.0f}%")
+print(f"Novo salário: R$ {novo_salario:.2f}")
+
+
+# 9. Validador de Triângulo Retângulo
+a = int(input("Digite o primeiro lado: "))
+b = int(input("Digite o segundo lado: "))
+c = int(input("Digite o terceiro lado: "))
+lados = sorted([a, b, c])
+maior = lados[2]
+if lados[0] ** 2 + lados[1] ** 2 == maior ** 2:
+    print("É um triângulo retângulo.")
+else:
+    print("Não é um triângulo retângulo.")
+
+
+# 10. Conversor de Temperatura
+print("1 - Celsius para Fahrenheit")
+print("2 - Fahrenheit para Celsius")
+opcao = int(input("Escolha uma opção: "))
+if opcao == 1:
+    celsius = float(input("Digite a temperatura em Celsius: "))
+    fahrenheit = (celsius * 9 / 5) + 32
+    print(f"{celsius}°C equivalem a {fahrenheit:.2f}°F")
+elif opcao == 2:
+    fahrenheit = float(input("Digite a temperatura em Fahrenheit: "))
+    celsius = (fahrenheit - 32) * 5 / 9
+    print(f"{fahrenheit}°F equivalem a {celsius:.2f}°C")
+else:
+    print("Opção inválida.")
+
+
+# 11. Tabuada Dinâmica
+numero = int(input("Digite um número para ver a tabuada: "))
+for i in range(1, 11):
+    print(f"{numero} x {i} = {numero * i}")
+
+
+# 12. Análise Estatística de Números
+numeros = []
+while True:
+    n = float(input("Digite um número (negativo para parar): "))
+    if n < 0:
+        break
+    numeros.append(n)
+if len(numeros) > 0:
+    media = sum(numeros) / len(numeros)
+    print(f"Média: {media:.2f}")
+    print(f"Maior número: {max(numeros)}")
+    print(f"Menor número: {min(numeros)}")
+else:
+    print("Nenhum número foi digitado.")
+
+
+# 13. Cálculo de Fatorial
+numero = int(input("Digite um número inteiro positivo: "))
+fatorial = 1
+contador = numero
+while contador > 1:
+    fatorial *= contador
+    contador -= 1
+print(f"O fatorial de {numero} é {fatorial}")
+
+
+# 14. Gerador da Sequência de Fibonacci
+n = int(input("Quantos termos da sequência de Fibonacci você quer ver? "))
+a, b = 0, 1
+sequencia = []
+for _ in range(n):
+    sequencia.append(a)
+    a, b = b, a + b
+print("Sequência de Fibonacci:", sequencia)
+
+
+# 15. Detector de Números Primos
+numero = int(input("Digite um número: "))
+primo = True
+if numero < 2:
+    primo = False
+else:
+    for i in range(2, int(numero ** 0.5) + 1):
+        if numero % i == 0:
+            primo = False
+            break
+if primo:
+    print(f"{numero} é primo.")
+else:
+    print(f"{numero} não é primo.")
+
+
+# 16. Inversor de Listas Manual
+lista = [3, 7, 1, 9, 5, 2, 8, 4, 6, 0]
+print("Lista original:", lista)
+inicio = 0
+fim = len(lista) - 1
+while inicio < fim:
+    lista[inicio], lista[fim] = lista[fim], lista[inicio]
+    inicio += 1
+    fim -= 1
+print("Lista invertida:", lista)
+
+
+# 17. Filtro de Números Pares
+pares = [numero for numero in range(1, 51) if numero % 2 == 0]
+print("Números pares de 1 a 50:", pares)
+
+
+# 18. Dicionário de Média Escolar
+aluno = {}
+aluno["nome"] = input("Digite o nome do aluno: ")
+nota1 = float(input("Digite a primeira nota: "))
+nota2 = float(input("Digite a segunda nota: "))
+nota3 = float(input("Digite a terceira nota: "))
+aluno["nota1"] = nota1
+aluno["nota2"] = nota2
+aluno["nota3"] = nota3
+aluno["media"] = (nota1 + nota2 + nota3) / 3
+print(aluno)
+
+
+# 19. Contador de Caracteres Únicos
+frase = input("Digite uma frase: ")
+frase_sem_espacos = frase.replace(" ", "")
+caracteres = set(frase_sem_espacos)
+print(f"Quantidade de caracteres únicos: {len(caracteres)}")
+
+
+# 20. Contador de Palavras em Texto
+texto = input("Digite um parágrafo: ")
+palavras = texto.lower().split()
+contagem = {}
+for palavra in palavras:
+    if palavra in contagem:
+        contagem[palavra] += 1
+    else:
+        contagem[palavra] = 1
+print(contagem)
+
+
+# 21. Função do Máximo Divisor Comum (MDC)
+def calcular_mdc(a, b):
+    while b != 0:
+        a, b = b, a % b
+    return a
+
+print("MDC entre 24 e 36:", calcular_mdc(24, 36))
+
+
+# 22. Validador de CPF Simplificado
+def validar_cpf(cpf):
+    return len(cpf) == 11 and cpf.isdigit()
+
+print("CPF válido?", validar_cpf("12345678901"))
+
+
+# 23. Conversor de Algarismos Romanos
+def romano_para_inteiro(romano):
+    valores = {'I': 1, 'V': 5, 'X': 10, 'L': 50, 'C': 100, 'D': 500, 'M': 1000}
+    total = 0
+    romano = romano.upper()
+    for i in range(len(romano)):
+        valor_atual = valores[romano[i]]
+        if i + 1 < len(romano) and valor_atual < valores[romano[i + 1]]:
+            total -= valor_atual
+        else:
+            total += valor_atual
+    return total
+
+print("XIV em número:", romano_para_inteiro("XIV"))
+
+
+# 24. Calculadora Robusta com Exceções
+try:
+    numero1 = float(input("Digite o primeiro número: "))
+    numero2 = float(input("Digite o segundo número: "))
+    resultado = numero1 / numero2
+    print(f"Resultado: {resultado:.2f}")
+except ValueError:
+    print("Erro: digite apenas números.")
+except ZeroDivisionError:
+    print("Erro: não é possível dividir por zero.")
+
+
+# 25. Persistência de Notas em Arquivo
+quantidade = int(input("Quantos alunos você vai cadastrar? "))
+with open("notas.txt", "w") as arquivo:
+    for _ in range(quantidade):
+        nome = input("Nome do aluno: ")
+        nota = input("Nota do aluno: ")
+        arquivo.write(f"{nome},{nota}\n")
+print("Notas salvas com sucesso!")
+
+
+# 26. Leitor e Analisador de Arquivos
+with open("notas.txt", "r") as arquivo:
+    linhas = arquivo.readlines()
+soma_notas = 0
+maior_nota = -1
+aluno_maior_nota = ""
+for linha in linhas:
+    nome, nota = linha.strip().split(",")
+    nota = float(nota)
+    soma_notas += nota
+    if nota > maior_nota:
+        maior_nota = nota
+        aluno_maior_nota = nome
+media_turma = soma_notas / len(linhas)
+print(f"Média geral da turma: {media_turma:.2f}")
+print(f"Aluno com maior nota: {aluno_maior_nota} ({maior_nota})")
+
+
+# 27. Algoritmo de Criptografia Cifra de César
+def cifra_cesar(texto, deslocamento):
+    resultado = ""
+    for letra in texto:
+        if letra.isalpha():
+            base = ord('A') if letra.isupper() else ord('a')
+            resultado += chr((ord(letra) - base + deslocamento) % 26 + base)
+        else:
+            resultado += letra
+    return resultado
+
+print("Texto criptografado:", cifra_cesar("Python", 3))
+
+
+# 28. Gerador de Senhas Seguras
+def gerar_senha(tamanho):
+    caracteres = string.ascii_letters + string.digits + string.punctuation
+    return "".join(random.choice(caracteres) for _ in range(tamanho))
+
+print("Senha gerada:", gerar_senha(12))
+
+
+# 29. Agrupador de Dados por Categoria
+def agrupar_por_categoria(produtos):
+    agrupado = {}
+    for produto in produtos:
+        categoria = produto["categoria"]
+        if categoria not in agrupado:
+            agrupado[categoria] = []
+        agrupado[categoria].append(produto)
+    return agrupado
+
+produtos = [
+    {"nome": "Arroz", "preco": 20.0, "categoria": "Alimentos"},
+    {"nome": "Mouse", "preco": 50.0, "categoria": "Eletrônicos"},
+    {"nome": "Feijão", "preco": 8.0, "categoria": "Alimentos"},
+]
+print("Produtos agrupados:", agrupar_por_categoria(produtos))
+
+
+# 30. Simulador Completo de Carrinho de Compras
+carrinho = []
+
+def adicionar_item(nome, preco, quantidade):
+    carrinho.append({"nome": nome, "preco": preco, "quantidade": quantidade})
+    print(f"{nome} adicionado ao carrinho.")
+
+def remover_item(nome):
+    for item in carrinho:
+        if item["nome"] == nome:
+            carrinho.remove(item)
+            print(f"{nome} removido do carrinho.")
+            return
+    print(f"{nome} não encontrado no carrinho.")
+
+def visualizar_carrinho():
+    if not carrinho:
+        print("O carrinho está vazio.")
+        return
+    for item in carrinho:
+        subtotal = item["preco"] * item["quantidade"]
+        print(f"{item['nome']} - {item['quantidade']}x R$ {item['preco']:.2f} = R$ {subtotal:.2f}")
+
+def calcular_total_carrinho():
+    return sum(item["preco"] * item["quantidade"] for item in carrinho)
+
+while True:
+    print("\n--- Carrinho de Compras ---")
+    print("1 - Adicionar item")
+    print("2 - Remover item")
+    print("3 - Visualizar carrinho")
+    print("4 - Ver total")
+    print("5 - Sair")
+    opcao = input("Escolha uma opção: ")
+
+    if opcao == "1":
+        nome = input("Nome do item: ")
+        preco = float(input("Preço do item: "))
+        quantidade = int(input("Quantidade: "))
+        adicionar_item(nome, preco, quantidade)
+    elif opcao == "2":
+        nome = input("Nome do item a remover: ")
+        remover_item(nome)
+    elif opcao == "3":
+        visualizar_carrinho()
+    elif opcao == "4":
+        print(f"Total: R$ {calcular_total_carrinho():.2f}")
+    elif opcao == "5":
+        print("Saindo...")
+        break
+    else:
+        print("Opção inválida.")
